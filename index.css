@@ -13,6 +13,9 @@ body {
 section {
     background: #eff2f9;
     height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items:center;
 }
 
 .card {
@@ -21,24 +24,55 @@ section {
     background: #fff; /* цвет фона */
     box-shadow: 20px 20px 40px 0px rgba(81, 91, 117, 0.25); /* тень, значения: сдвиг-x | сдвиг-y | размытие | растяжение | цвет */
     padding: 60px 0 70px; /* внутренние отступы - сверху | по бокам | снизу */
+    display: flex;
+
 }
 
 .product-image-block {
     border-right: 2px solid rgba(20, 20, 20, 0.15); /* значения - толщина | тип | цвет  */
-    width: 540px;
+    min-width: 540px;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-image-wrapper {
+    flex-grow: 1;  /* будет занимать все свободное пространство в своем родителе */
+
+    /* выравниваем главное изображение горизонтально и вертикально по центру */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.previews-wrapper {
+    display: flex;
+    justify-content: center;  /* выравниваем горизонтально по центру */
+    gap: 60px;  /* отступ между элементами */
 }
 
 .preview {
+    cursor: pointer;
+
     width: 80px;
     height: 80px;
+    display: flex;
+    justify-content: center;  /* выравниваем горизонтально по центру */
+    align-items: center;
+
+    transition: 0.2s;
+
 }
 
+.preview:hover,
 .preview.selected {
-    box-shadow: 8px 8px 16px 0px rgba(81, 91, 117, 0.25); /* тень, значения: сдвиг-x | сдвиг-y | размытие | растяжение | цвет */
+    box-shadow: 8px 8px 16px 0px rgba(81, 91, 117, 0.25);
 }
+
 
 .product-info-block {
     padding: 0 60px; /* внутренний отступ, значения: верх+низ | лево+право */
+    display: flex;
+    flex-direction: column;
 }
 
 .main-title {
@@ -103,6 +137,26 @@ ul {
     border-radius: 50%; /* скругление углов чтобы сделать из квадрата круг*/
 }
 
+.color-items {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.color-items > li {
+    width: 30px;
+    height: 30px;
+    padding: 7px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.color-items > li:hover,
+.color-items > li.selected {
+    box-shadow: 2px 2px 6px 0px rgba(81, 91, 117, 0.25);
+}
+
 .blue {
     background-color: #013C7D;
 }
@@ -127,11 +181,20 @@ li.selected {
     border-radius: 50%;
 }
 
+.wrapper {
+    display: flex;
+}
+
+.wrapper > div {
+    flex-grow: 1;
+}
+
 .quantity {
     width: 80px; /* ширина выпадающего списка */
+    font-family: inherit;
+    cursor: pointer;
 
     /* стили для текста выпадающего списка*/
-    font-family: Rubik, sans-serif;
     font-size: 20px;
     font-style: normal;
     font-weight: 500;
@@ -163,7 +226,8 @@ li.selected {
     height: 70px;
     width: 100%;
     background: #141414;
-
+    cursor: pointer;
+    transition: 0.2s;
     /* свойства для текста внутри кнопки */
     color: #FFF;
     font-family: Rubik, sans-serif;
@@ -174,4 +238,8 @@ li.selected {
     letter-spacing: 0.18px;
     margin-top: 75px;
 
+}
+
+.btn:hover {
+    transform: translateY(-5px);
 }
